@@ -1,0 +1,1 @@
+{"tables":[{"member":"fictional-inventory.csv","key":"KEY"},{"member":"fictional-inventory-roster.csv","key":"KEY","parent":0,"link":"PARENT_KEY","expected_count":"declared_roster"},{"member":"fictional-inventory-visit.csv","key":"KEY","parent":1,"link":"PARENT_KEY","expected_count":"declared_visits"}]}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldcheck-review"
+version = "0.3.2"
+description = "Offline repeat-relationship review for explicitly mapped field-research exports"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+workbook = ["openpyxl==3.1.5"]
+
+[project.scripts]
+fieldcheck-review = "fieldcheck_review.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["fieldcheck_review*"]

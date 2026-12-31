@@ -1,0 +1,86 @@
+{
+  "schema": "fieldcheck-native-workbook/0.2-LAB",
+  "input_sha256": "2b72e29d6f38ea1296ad47488c17643d680130ee1fed116196166cd33d95c295",
+  "tables": [
+    {
+      "table": 0,
+      "records": 3,
+      "distinct_nonblank_keys": 3
+    },
+    {
+      "table": 1,
+      "records": 4,
+      "distinct_nonblank_keys": 4
+    },
+    {
+      "table": 2,
+      "records": 5,
+      "distinct_nonblank_keys": 5
+    }
+  ],
+  "edges": [
+    {
+      "parent_table": 0,
+      "child_table": 1,
+      "direct_link_counts": {
+        "linked": 3,
+        "blank_link": 0,
+        "orphan": 1,
+        "ambiguous": 0
+      },
+      "linked_and_root_connected": 3,
+      "linked_but_upstream_unresolved": 0,
+      "parents_without_direct_linked_child": 1,
+      "count_rule": {
+        "matched": 3,
+        "mismatched": 0,
+        "not_evaluable": 0
+      }
+    },
+    {
+      "parent_table": 1,
+      "child_table": 2,
+      "direct_link_counts": {
+        "linked": 4,
+        "blank_link": 0,
+        "orphan": 1,
+        "ambiguous": 0
+      },
+      "linked_and_root_connected": 3,
+      "linked_but_upstream_unresolved": 1,
+      "parents_without_direct_linked_child": 1,
+      "count_rule": {
+        "matched": 3,
+        "mismatched": 0,
+        "not_evaluable": 1
+      }
+    }
+  ],
+  "unmapped_sheets": 0,
+  "repeat_coverage": "unknown_even_when_all_mapped_links_and_rules_match",
+  "findings": [
+    {
+      "table": 1,
+      "worksheet_row": 5,
+      "kind": "count_rule_not_evaluable",
+      "child_table": 2
+    },
+    {
+      "table": 1,
+      "worksheet_row": 5,
+      "kind": "orphan"
+    },
+    {
+      "table": 2,
+      "worksheet_row": 5,
+      "kind": "upstream_parent_unresolved"
+    },
+    {
+      "table": 2,
+      "worksheet_row": 6,
+      "kind": "orphan"
+    }
+  ],
+  "position_convention": "worksheet row; header row 1; wholly blank rows skipped",
+  "limits": "Only explicit same-workbook mapping. No verified people, completeness or anonymization claim. Hash, counts and positions may still be sensitive."
+}

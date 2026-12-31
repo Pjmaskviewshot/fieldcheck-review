@@ -1,0 +1,20 @@
+{
+  "tables": [
+    {
+      "member": "survey.csv",
+      "key": "KEY"
+    },
+    {
+      "member": "survey-roster.csv",
+      "key": "KEY",
+      "parent": 0,
+      "link": "PARENT_KEY"
+    },
+    {
+      "member": "survey-roster-visits.csv",
+      "key": "KEY",
+      "parent": 1,
+      "link": "PARENT_KEY"
+    }
+  ]
+}

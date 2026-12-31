@@ -1,0 +1,2 @@
+# Dependencies
+ZIP mode uses only separately installed Python. Workbook mode imports openpyxl 3.1.5, which depends on et-xmlfile (2.0.0 in qualification). Both exact package releases identify MIT license. The application wheel bundles neither dependencies nor Python. See root THIRD-PARTY-NOTICES.md. Local test tooling: Python 3.12.16, setuptools 84.2.1, wheel 0.48.0, pip 26.3. No security audit of third-party dependencies implied.

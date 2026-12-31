@@ -1,0 +1,67 @@
+{
+  "schema": "fieldcheck-odk-zip/0.1-LAB",
+  "input_sha256": "3216f619ca2377705efbe034733eb16e08be54bf4187fd9452d5c19eb150d535",
+  "tables": [
+    {
+      "table": 0,
+      "records": 2,
+      "distinct_nonblank_keys": 2
+    },
+    {
+      "table": 1,
+      "records": 2,
+      "distinct_nonblank_keys": 2
+    },
+    {
+      "table": 2,
+      "records": 2,
+      "distinct_nonblank_keys": 2
+    }
+  ],
+  "edges": [
+    {
+      "parent_table": 0,
+      "child_table": 1,
+      "direct_link_counts": {
+        "linked": 1,
+        "blank_link": 0,
+        "orphan": 1,
+        "ambiguous": 0
+      },
+      "linked_and_root_connected": 1,
+      "linked_but_upstream_unresolved": 0,
+      "parents_without_direct_linked_child": 1,
+      "count_rule": null
+    },
+    {
+      "parent_table": 1,
+      "child_table": 2,
+      "direct_link_counts": {
+        "linked": 2,
+        "blank_link": 0,
+        "orphan": 0,
+        "ambiguous": 0
+      },
+      "linked_and_root_connected": 1,
+      "linked_but_upstream_unresolved": 1,
+      "parents_without_direct_linked_child": 0,
+      "count_rule": null
+    }
+  ],
+  "repeat_coverage": "unknown_even_when_all_mapped_links_and_rules_match",
+  "findings": [
+    {
+      "table": 1,
+      "kind": "orphan",
+      "csv_record": 3
+    },
+    {
+      "table": 2,
+      "kind": "upstream_parent_unresolved",
+      "csv_record": 3
+    }
+  ],
+  "position_convention": "CSV logical record number; header record 1; empty records skipped",
+  "limits": "Only declared CSV members of supplied ZIP; ignored members not parsed. Source export scope and repeat coverage unknown. Digest, counts and positions may be sensitive.",
+  "unmapped_members": 2
+}

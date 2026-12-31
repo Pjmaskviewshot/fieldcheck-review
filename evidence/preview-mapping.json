@@ -1,0 +1,1 @@
+{"tables": [{"member": "root.csv", "key": "KEY"}, {"member": "roster.csv", "key": "KEY", "parent": 0, "link": "PARENT_KEY"}, {"member": "visit.csv", "key": "KEY", "parent": 1, "link": "PARENT_KEY"}]}

@@ -1,0 +1,22 @@
+{
+  "tables": [
+    {
+      "sheet": "households private label",
+      "key": "_index"
+    },
+    {
+      "sheet": "members private label",
+      "key": "_index",
+      "parent": 0,
+      "link": "_parent_index",
+      "expected_count": "declared"
+    },
+    {
+      "sheet": "visits private label",
+      "key": "_index",
+      "parent": 1,
+      "link": "_parent_index",
+      "expected_count": "visits"
+    }
+  ]
+}
