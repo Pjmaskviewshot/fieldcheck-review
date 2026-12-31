@@ -78,7 +78,7 @@ class NativeTests(unittest.TestCase):
         for sheet in SHEETS:self.assertNotIn(sheet,s)
         mapping=self.root/'map.json';mapping.write_text(json.dumps(MAP))
         out=self.root/'receipt.json';cmd=[sys.executable,'-m','fieldcheck_review',str(self.p),'--format','workbook','--detail-json','--mapping',str(mapping),'--output',str(out)]
-        result=subprocess.run(cmd,capture_output=True);self.assertEqual(result.returncode,0);self.assertEqual(result.stdout,b'FieldCheck: review report written; coverage remains unknown.\n');self.assertEqual(result.stderr,b'')
+        result=subprocess.run(cmd,capture_output=True);self.assertEqual(result.returncode,0);self.assertEqual(result.stdout.replace(b'\r\n',b'\n'),b'FieldCheck: review report written; coverage remains unknown.\n');self.assertEqual(result.stderr,b'')
         original=out.read_bytes()
         result=subprocess.run(cmd,capture_output=True);self.assertEqual(result.returncode,2);self.assertEqual(out.read_bytes(),original);self.assertNotIn(SECRET.encode(),result.stderr)
         out.unlink();build(self.p,'raw-error');result=subprocess.run(cmd,capture_output=True);self.assertEqual(result.returncode,2);self.assertFalse(out.exists());self.assertNotIn(SECRET.encode(),result.stderr)

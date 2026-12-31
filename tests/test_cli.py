@@ -42,8 +42,8 @@ class TestCLI(unittest.TestCase):
         before=[x.read_bytes() for x in (s,m)]
         r=self.run_review("workbook")
         self.assertEqual(r.returncode,0,r.stderr)
-        report=(self.d/"review.md").read_text()
-        self.assertEqual(report,(ROOT/"examples/workbook-review.md").read_text())
+        report=(self.d/"review.md").read_text(encoding="utf-8")
+        self.assertEqual(report,(ROOT/"examples/workbook-review.md").read_text(encoding="utf-8"))
         self.assertIn("3/5 | 4 | 1",report)
         self.assertIn("coverage",report)
         self.assertNotIn("private label",report)
@@ -53,14 +53,14 @@ class TestCLI(unittest.TestCase):
     def test_zip_offline_standard_library_only(self):
         r=self.run_review("odk-zip",no_site=True)
         self.assertEqual(r.returncode,0,r.stderr)
-        self.assertEqual((self.d/"review.md").read_text(),(ROOT/"examples/odk-zip-review.md").read_text())
+        self.assertEqual((self.d/"review.md").read_text(encoding="utf-8"),(ROOT/"examples/odk-zip-review.md").read_text(encoding="utf-8"))
 
     def test_detail_json_matches_input_hash_and_expected_counts(self):
         s,_=self.paths("odk-zip")
         p=self.d/"receipt.json"
         r=self.run_review("odk-zip","--detail-json",target=p)
         self.assertEqual(r.returncode,0,r.stderr)
-        j=json.loads(p.read_text())
+        j=json.loads(p.read_text(encoding="utf-8"))
         self.assertEqual(j["input_sha256"],hashlib.sha256(s.read_bytes()).hexdigest())
         self.assertEqual(j["edges"][1]["linked_and_root_connected"],1)
         self.assertEqual(j["edges"][1]["direct_link_counts"]["linked"],2)
@@ -70,7 +70,7 @@ class TestCLI(unittest.TestCase):
         p.write_text("keep")
         r=self.run_review("workbook",target=p)
         self.assertEqual(r.returncode,2)
-        self.assertEqual(p.read_text(),"keep")
+        self.assertEqual(p.read_text(encoding="utf-8"),"keep")
 
     def test_cannot_overwrite_inputs(self):
         s,m=self.paths("workbook")
@@ -112,14 +112,14 @@ class TestCLI(unittest.TestCase):
         except OSError: self.skipTest("platform cannot create symlink")
         r=self.run_review("odk-zip",target=link)
         self.assertEqual(r.returncode,2)
-        self.assertEqual(target.read_text(),"keep")
+        self.assertEqual(target.read_text(encoding="utf-8"),"keep")
         self.assertTrue(link.is_symlink())
 
     def test_no_raw_source_or_mapping_in_report(self):
         s,m=self.paths("odk-zip")
         r=self.run_review("odk-zip")
         self.assertEqual(r.returncode,0,r.stderr)
-        out=(self.d/"review.md").read_text()
+        out=(self.d/"review.md").read_text(encoding="utf-8")
         for token in ["survey-roster.csv","PARENT_KEY",hashlib.sha256(s.read_bytes()).hexdigest(),str(m),str(s)]:
             self.assertNotIn(token,out)
 

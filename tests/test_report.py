@@ -3,7 +3,7 @@ from pathlib import Path
 from fieldcheck_review.report import render
 BASE=Path(__file__).resolve().parent.parent
 def fixture(path):
-    return json.loads((BASE/path).read_text())
+    return json.loads((BASE/path).read_text(encoding="utf-8"))
 class Tests(unittest.TestCase):
     def setUp(self): self.r=fixture('examples/odk-zip-receipt.json')
     def test_zip_summary(self):

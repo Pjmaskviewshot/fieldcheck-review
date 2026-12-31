@@ -14,7 +14,9 @@ test_duplicate_json_keys_and_malformed_config_are_rejected (test_gui_controller.
 test_fresh_nested_fixture_real_engine_results_and_cli_parity (test_gui_controller.ControllerTest.test_fresh_nested_fixture_real_engine_results_and_cli_parity) ... ok
 test_mapping_change_invalidates_configuration_and_rules (test_gui_controller.ControllerTest.test_mapping_change_invalidates_configuration_and_rules) ... ok
 test_missing_or_wrong_mapping_refuses_no_report_and_constant_error (test_gui_controller.ControllerTest.test_missing_or_wrong_mapping_refuses_no_report_and_constant_error) ... ok
+test_native_display_failure_is_sanitized_on_all_platforms (test_gui_controller.ControllerTest.test_native_display_failure_is_sanitized_on_all_platforms) ... ok
 test_native_header_helper_is_literal_private_and_no_inference (test_gui_controller.ControllerTest.test_native_header_helper_is_literal_private_and_no_inference) ... ok
+test_native_window_builds_and_closes_on_desktop_runners (test_gui_controller.ControllerTest.test_native_window_builds_and_closes_on_desktop_runners) ... skipped 'native Windows/macOS window smoke; Linux uses controller and missing-display tests'
 test_no_code_rule_construction_uses_real_rule_admission (test_gui_controller.ControllerTest.test_no_code_rule_construction_uses_real_rule_admission) ... ok
 test_no_native_display_reports_constant_hold_without_running_engine (test_gui_controller.ControllerTest.test_no_native_display_reports_constant_hold_without_running_engine) ... ok
 test_recheck_actual_engine_three_dispositions (test_gui_controller.ControllerTest.test_recheck_actual_engine_three_dispositions) ... ok
@@ -118,6 +120,6 @@ test_parity (test_zip.Tests.test_parity) ... ok
 test_upstream_shaped_50 (test_zip.Tests.test_upstream_shaped_50) ... ok
 
 ----------------------------------------------------------------------
-Ran 118 tests in 4.574s
+Ran 120 tests in 5.410s
 
-OK
+OK (skipped=1)

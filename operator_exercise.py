@@ -48,16 +48,16 @@ def main():
             tick=time.perf_counter()
             subprocess.run(args+["--output",str(p),"--detail-json"],cwd=ROOT,check=True,capture_output=True,timeout=20)
             json_seconds=time.perf_counter()-tick
-            found=summarize(json.loads(p.read_text()))
+            found=summarize(json.loads(p.read_text(encoding="utf-8")))
             truth={k:expected[k] for k in found}
             assert found==truth,(fmt,found,truth)
             md=Path(tmp)/(fmt+".md")
             tick=time.perf_counter()
             subprocess.run(args+["--output",str(md)],cwd=ROOT,check=True,capture_output=True,timeout=20)
             md_seconds=time.perf_counter()-tick
-            review=md.read_text()
+            review=md.read_text(encoding="utf-8")
             assert "coverage" in review and "This alone is not an error" in review
-            assert review==(ROOT/"examples"/(fmt+"-review.md" if fmt=="odk-zip" else "workbook-review.md")).read_text()
+            assert review==(ROOT/"examples"/(fmt+"-review.md" if fmt=="odk-zip" else "workbook-review.md")).read_text(encoding="utf-8")
             later=(hashlib.sha256(src.read_bytes()).hexdigest(),hashlib.sha256(mp.read_bytes()).hexdigest())
             assert initial==later
             outcomes.append({"input":fmt,"manual_trace_agrees":True,"expected":truth,

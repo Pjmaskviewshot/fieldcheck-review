@@ -2,7 +2,7 @@ import copy,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from fieldcheck_review import odk_zip,workflow
 ROOT=Path(__file__).resolve().parents[1]
-def load(p):return json.loads((ROOT/p).read_text())
+def load(p):return json.loads((ROOT/p).read_text(encoding="utf-8"))
 def receipt(p,m):return odk_zip.receipt(ROOT/p,load(m))
 M='examples/odk-zip-mapping.json'
 class WorkflowTests(unittest.TestCase):
@@ -54,7 +54,7 @@ class WorkflowTests(unittest.TestCase):
    args=[sys.executable,'-S','-B','-m','fieldcheck_review',str(cur),'--format','odk-zip','--mapping',str(ROOT/M),'--workflow','--compare-before',str(old),'--output',str(out)]
    r=subprocess.run(args,cwd=ROOT,capture_output=True,text=True)
    self.assertEqual(r.returncode,0,r.stderr)
-   self.assertIn('SCOPE UNCONFIRMED',out.read_text())
+   self.assertIn('SCOPE UNCONFIRMED',out.read_text(encoding="utf-8"))
    self.assertEqual(original,[old.read_bytes(),cur.read_bytes()])
    content=out.read_bytes();r=subprocess.run(args,cwd=ROOT,capture_output=True,text=True)
    self.assertNotEqual(r.returncode,0);self.assertEqual(out.read_bytes(),content)

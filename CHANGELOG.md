@@ -1,4 +1,8 @@
 # Changelog
+## 0.4.1
+- Fix UTF-8 fixture/report test reads and Windows CRLF stdout assertion.
+- Keep genuine Linux missing-display test, add deterministic initialization-failure regression and native Windows/macOS window smoke.
+- Clarify public desktop labels; maintain all data checks and privacy safeguards.
 ## 0.4.0
 - Native local Tk desktop workflow: explicit source, mapping and rule confirmation, actual triage, local filtered results and private report save.
 - Private header discovery with key/link hints, no automatic parent inference.

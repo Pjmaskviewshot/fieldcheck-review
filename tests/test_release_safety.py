@@ -32,7 +32,7 @@ class ReleaseSafety(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / "report.md"
             write_new(target, "fictional output")
-            self.assertEqual(target.read_text(), "fictional output")
+            self.assertEqual(target.read_text(encoding="utf-8"), "fictional output")
             if os.name == "posix":
                 self.assertEqual(stat.S_IMODE(target.stat().st_mode) & 0o077, 0)
             self.assertEqual(list(Path(d).iterdir()), [target])
@@ -43,7 +43,7 @@ class ReleaseSafety(unittest.TestCase):
             target.write_text("unchanged")
             with self.assertRaises(FileExistsError):
                 write_new(target, "replacement")
-            self.assertEqual(target.read_text(), "unchanged")
+            self.assertEqual(target.read_text(encoding="utf-8"), "unchanged")
             self.assertEqual(list(Path(d).iterdir()), [target])
 
     def test_staging_failure_does_not_publish_partial_file(self):
@@ -113,7 +113,7 @@ class ReleaseSafety(unittest.TestCase):
     def test_actual_workbook_preflight_and_aggregate_bounds(self):
         import json
         source = ROOT / "examples" / "fictional-nested.xlsx"
-        mapping = json.loads((ROOT / "examples" / "workbook-mapping.json").read_text())
+        mapping = json.loads((ROOT / "examples" / "workbook-mapping.json").read_text(encoding="utf-8"))
         with patch.object(workbook, "MAX_TOTAL_RECORDS", 5):
             with self.assertRaisesRegex(workbook.InputError, "aggregate_table_limit"):
                 workbook.receipt(source, mapping)
@@ -127,7 +127,7 @@ class ReleaseSafety(unittest.TestCase):
     def test_zip_aggregate_bounds(self):
         import json
         source = ROOT / "examples" / "fictional-odk-shaped.zip"
-        mapping = json.loads((ROOT / "examples" / "odk-zip-mapping.json").read_text())
+        mapping = json.loads((ROOT / "examples" / "odk-zip-mapping.json").read_text(encoding="utf-8"))
         with patch.object(odk_zip, "MAX_TOTAL_RECORDS", 2):
             with self.assertRaisesRegex(workbook.InputError, "aggregate_table_limit"):
                 odk_zip.receipt(source, mapping)
@@ -140,7 +140,7 @@ class ReleaseSafety(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "fictional.xlsm"
             p.write_bytes((ROOT / "examples" / "fictional-nested.xlsx").read_bytes())
-            mapping = json.loads((ROOT / "examples" / "workbook-mapping.json").read_text())
+            mapping = json.loads((ROOT / "examples" / "workbook-mapping.json").read_text(encoding="utf-8"))
             with self.assertRaisesRegex(workbook.InputError, "workbook_unsupported_package"):
                 workbook.receipt(p, mapping)
 

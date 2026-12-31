@@ -1,5 +1,7 @@
 """Independent headless controller and unchanged real-engine integration fixtures."""
 from pathlib import Path
+import contextlib
+import io
 import hashlib
 import json
 import os
@@ -9,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import types
+from unittest.mock import patch
 
 from fieldcheck_review import gui_controller as ctl
 from fieldcheck_review import workbook
@@ -37,9 +41,9 @@ class ControllerTest(unittest.TestCase):
             if rules is not None:cmd.extend(["--rules",str(rules)])
             if before is not None:cmd.extend(["--compare-before",str(before)])
             env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1")
-            p=subprocess.run(cmd,cwd=ROOT,env=env,check=True,capture_output=True,text=True)
+            p=subprocess.run(cmd,cwd=ROOT,env=env,check=True,capture_output=True,text=True,encoding="utf-8")
             self.assertIn("coverage remains unknown",p.stdout)
-            return path.read_text()
+            return path.read_text(encoding="utf-8")
     def test_confirmation_requires_explicit_mapping_and_rule_choice_no_output(self):
         s=ctl.Session();s.set_source(FIX/"original.zip","odk-zip")
         self.assert_code("explicit_confirmation_required",lambda:s.confirm(False,True))
@@ -110,7 +114,7 @@ class ControllerTest(unittest.TestCase):
             self.assertEqual(r.full_report,self.cli_report(FIX/(name+".zip"),"odk-zip",FIX/"repeat-mapping.json",before=FIX/"original.zip"))
         self.assertEqual((r.p1,r.p2),(12,8))
     def test_missing_or_wrong_mapping_refuses_no_report_and_constant_error(self):
-        s=self.session();m=json.loads((FIX/"repeat-mapping.json").read_text())
+        s=self.session();m=json.loads((FIX/"repeat-mapping.json").read_text(encoding="utf-8"))
         m["tables"][1]["link"]="PRIVATE-NONEXISTENT-HEADER";s.set_mapping(m)
         self.assertFalse(s.rules_chosen)
         s.set_rules(None);s.confirm(True,True)
@@ -134,7 +138,7 @@ class ControllerTest(unittest.TestCase):
     def test_mapping_change_invalidates_configuration_and_rules(self):
         s=ctl.Session();s.set_source(RULE/"fictional-audit.zip","odk-zip")
         s.import_mapping(RULE/"mapping.json");s.import_rules(RULE/"rules.json");self.run_session(s)
-        m=json.loads((RULE/"mapping.json").read_text());m["tables"].pop()
+        m=json.loads((RULE/"mapping.json").read_text(encoding="utf-8"));m["tables"].pop()
         s.set_mapping(m)
         self.assertFalse(s.confirmed);self.assertFalse(s.rules_chosen);self.assertIsNone(s.result)
         self.assert_code("explicit_confirmation_required",s.run_review)
@@ -143,8 +147,8 @@ class ControllerTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             t=Path(td);full=t/"full.md";agg=t/"agg.txt"
             s.save_report(full);s.save_report(agg,aggregate=True)
-            self.assertEqual(full.read_text(),r.full_report)
-            self.assertEqual(agg.read_text(),r.aggregate)
+            self.assertEqual(full.read_bytes(),r.full_report.encode("utf-8"))
+            self.assertEqual(agg.read_bytes(),r.aggregate.encode("utf-8"))
             if os.name=="posix":
                 self.assertEqual(stat.S_IMODE(full.stat().st_mode)&0o077,0)
                 self.assertEqual(stat.S_IMODE(agg.stat().st_mode)&0o077,0)
@@ -167,10 +171,42 @@ class ControllerTest(unittest.TestCase):
         h=ctl.inspect_local_schema(source,"workbook")
         self.assertTrue(h["relationship_confirmation_required"])
     def test_no_native_display_reports_constant_hold_without_running_engine(self):
-        if os.name!="posix" or os.environ.get("DISPLAY"):self.skipTest("native display may exist")
+        if not sys.platform.startswith("linux") or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):self.skipTest("real missing-X-display check is Linux-specific")
         env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1")
         env.pop("DISPLAY",None);env.pop("WAYLAND_DISPLAY",None)
-        p=subprocess.run([sys.executable,"-B","-m","fieldcheck_review.gui"],cwd=ROOT,env=env,capture_output=True,text=True,timeout=10)
+        p=subprocess.run([sys.executable,"-B","-m","fieldcheck_review.gui"],cwd=ROOT,env=env,capture_output=True,text=True,encoding="utf-8",timeout=10)
         self.assertEqual(p.returncode,2)
         self.assertEqual(p.stdout.strip(),"FieldCheck: native_gui_unavailable")
         self.assertEqual(p.stderr,"")
+
+    def test_native_display_failure_is_sanitized_on_all_platforms(self):
+        from fieldcheck_review import gui
+        tk=types.ModuleType("tkinter")
+        tk.TclError=type("TclError",(Exception,),{})
+        tk.ttk=tk.filedialog=tk.messagebox=object()
+        out=io.StringIO()
+        with patch.dict(sys.modules,{"tkinter":tk}), patch.object(tk,"Tk",create=True,side_effect=tk.TclError("fictional private path")):
+            with patch.object(gui,"Desktop") as desktop, contextlib.redirect_stdout(out):
+                self.assertEqual(gui.main(),2)
+                desktop.assert_not_called()
+        self.assertEqual(out.getvalue(),"FieldCheck: native_gui_unavailable\n")
+
+    def test_native_window_builds_and_closes_on_desktop_runners(self):
+        if sys.platform not in ("win32","darwin"):
+            self.skipTest("native Windows/macOS window smoke; Linux uses controller and missing-display tests")
+        code = """import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+from fieldcheck_review.gui import Desktop
+root = tk.Tk()
+try:
+    app = Desktop(root, tk, ttk, filedialog, messagebox)
+    root.update_idletasks()
+    assert len(app.notebook.tabs()) == 4
+    assert app.session.result is None
+finally:
+    root.destroy()
+print('native desktop smoke passed')
+"""
+        p=subprocess.run([sys.executable,"-B","-c",code],cwd=ROOT,capture_output=True,text=True,encoding="utf-8",timeout=20)
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertEqual(p.stdout.strip(),"native desktop smoke passed")

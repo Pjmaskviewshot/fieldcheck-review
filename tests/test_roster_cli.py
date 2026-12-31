@@ -18,7 +18,7 @@ class RosterCliTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.d=Path(self.tmp.name)
-        fx=json.loads((BENCH/'fixture.json').read_text())
+        fx=json.loads((BENCH/'fixture.json').read_text(encoding="utf-8"))
         self.fx=fx
         self.source=self.d/'private-fictional-submissions.csv'
         self.roster=self.d/'private-fictional-roster.csv'
@@ -53,16 +53,16 @@ class RosterCliTests(unittest.TestCase):
         self.assertNotIn('PRIVATE_PAYLOAD',p.stderr)
         self.assertFalse(os.path.lexists(out))
     def test_default_report_exact_benchmark_both_roster_branches(self):
-        expect=json.loads((BENCH/'expected.json').read_text())
+        expect=json.loads((BENCH/'expected.json').read_text(encoding="utf-8"))
         for has,key in [(True,'known_roster'),(False,'unknown_roster')]:
             out=self.d/(key+'.json')
             self.assert_success(self.runcli(out,roster=has))
-            self.assertEqual(json.loads(out.read_text()),expect[key]['public_report'])
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8")),expect[key]['public_report'])
         self.assertEqual((self.source.read_bytes(),self.roster.read_bytes()),self.orig)
     def test_private_detail_matches_independent_benchmark(self):
         out=self.d/'detail.json'
         self.assert_success(self.runcli(out,detail=True))
-        raw=out.read_text();doc=json.loads(raw)
+        raw=out.read_text(encoding="utf-8");doc=json.loads(raw)
         s=doc['local_review']['summary']
         self.assertEqual(s['coverage_ratio'],{'numerator':7,'denominator':8})
         self.assertEqual(s['distinct_complete_status'],6)
@@ -83,7 +83,7 @@ class RosterCliTests(unittest.TestCase):
     def test_unknown_roster_detail_null_coverage(self):
         out=self.d/'unknown-detail.json'
         self.assert_success(self.runcli(out,roster=False,detail=True))
-        s=json.loads(out.read_text())['local_review']['summary']
+        s=json.loads(out.read_text(encoding="utf-8"))['local_review']['summary']
         self.assertIsNone(s['coverage_ratio'])
         self.assertIsNone(s['out_of_sample_row_positions'])
         self.assertEqual(s['duplicate_id_groups'],[[4,5]])
@@ -114,7 +114,7 @@ class RosterCliTests(unittest.TestCase):
         src.write_text('sample_id,status,note\n"001",complete,"two\nlines"\nbroken\n\n002,noncontact,ok\n',encoding='utf-8')
         out=self.d/'logical.json'
         self.assert_success(self.runcli(out,roster=False,detail=True,source=src))
-        s=json.loads(out.read_text())['local_review']['summary']
+        s=json.loads(out.read_text(encoding="utf-8"))['local_review']['summary']
         self.assertEqual(s['submitted_rows'],4)
         self.assertEqual(s['malformed_row_positions'],[2,3])
         self.assertEqual(s['unknown_id_row_positions'],[2,3])
@@ -125,14 +125,14 @@ class RosterCliTests(unittest.TestCase):
             if text=='expected_id\n':
                 new=self.d/'empty-roster.json'
                 self.assert_success(self.runcli(new))
-                self.assertEqual(json.loads(new.read_text())['coverage_status'],'empty_supplied_roster')
+                self.assertEqual(json.loads(new.read_text(encoding="utf-8"))['coverage_status'],'empty_supplied_roster')
             else:self.assert_refusal(self.runcli(out),out)
     def test_explicit_disposition_no_unknown_payload_leak(self):
         src=self.d/'unknown.csv'
         src.write_text('sample_id,status\nS001,PRIVATE_PAYLOAD\nS002,COMPLETE\n',encoding='utf-8')
         out=self.d/'unknown-value.json'
         self.assert_success(self.runcli(out,detail=True,source=src))
-        raw=out.read_text();s=json.loads(raw)['local_review']['summary']
+        raw=out.read_text(encoding="utf-8");s=json.loads(raw)['local_review']['summary']
         self.assertEqual(s['received_distinct'],2)
         self.assertEqual(s['distinct_complete_status'],0)
         self.assertEqual(s['unknown_disposition_without_complete_roster_positions'],[1,2])

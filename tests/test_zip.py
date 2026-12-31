@@ -90,5 +90,5 @@ class Tests(unittest.TestCase):
         m=Path(self.tmp.name)/'mapping.json'; m.write_text(json.dumps(M))
         o=Path(self.tmp.name)/'out.json'; o.write_text('keep')
         p=subprocess.run([sys.executable,'-m','fieldcheck_review',str(self.p),'--format','odk-zip','--detail-json','--mapping',str(m),'--output',str(o)],capture_output=True)
-        self.assertEqual(p.returncode,2); self.assertEqual(o.read_text(),'keep')
+        self.assertEqual(p.returncode,2); self.assertEqual(o.read_text(encoding="utf-8"),'keep')
 if __name__=='__main__': unittest.main()

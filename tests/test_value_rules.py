@@ -4,7 +4,7 @@ from unittest.mock import patch
 from fieldcheck_review import value_rules as v,odk_zip,workbook
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/'rule-evidence'
-def read(path):return json.loads(path.read_text())
+def read(path):return json.loads(path.read_text(encoding="utf-8"))
 def config(kind='required',**extra):return {'version':1,'rules':[{'table':0,'column':'x','type':kind,**extra}]}
 class ValueRulesTests(unittest.TestCase):
  def test_known_independent_counts_positions(self):
@@ -56,7 +56,7 @@ class ValueRulesTests(unittest.TestCase):
    out=Path(tmp)/'review.md';src=D/'fictional-audit.zip';rules=D/'rules.json';before=[src.read_bytes(),rules.read_bytes()]
    args=[sys.executable,'-S','-B','-m','fieldcheck_review',str(src),'--format','odk-zip','--mapping',str(D/'mapping.json'),'--rules',str(rules),'--workflow','--output',str(out)]
    p=subprocess.run(args,cwd=ROOT,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr)
-   txt=out.read_text();self.assertIn('VALUE RULE REVIEW REQUIRED',txt)
+   txt=out.read_text(encoding="utf-8");self.assertIn('VALUE RULE REVIEW REQUIRED',txt)
    for token in ('PRIVATE_','SECRET-X','FICTION-A','ACTIVE','YELLOW','fictional-site.csv'):self.assertNotIn(token,txt+p.stdout+p.stderr)
    self.assertEqual(before,[src.read_bytes(),rules.read_bytes()])
    p=subprocess.run(args,cwd=ROOT,capture_output=True,text=True);self.assertEqual(p.returncode,2)

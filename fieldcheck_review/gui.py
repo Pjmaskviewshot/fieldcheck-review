@@ -1,7 +1,7 @@
 """Native local no-code FieldCheck desktop candidate.
 
 Launch: python -m fieldcheck_review.gui. Tkinter only; no server or network.
-Native OS/operator qualification is still required, independent of controller tests.
+Native OS and operator evidence is tracked separately from controller tests.
 """
 from __future__ import annotations
 import copy
@@ -67,7 +67,7 @@ class Desktop:
         self.root=root;self.tk=tk;self.ttk=ttk;self.fd=filedialog;self.mb=messagebox
         self.session=Session();self.schema=None;self.map_rows=[];self.rule_rows=[]
         self.results=None;self.busy=False;self.jobs=queue.Queue()
-        root.title("FieldCheck Review | 0.4 local desktop candidate")
+        root.title("FieldCheck Review | "+__version__)
         root.geometry("1140x820");root.minsize(850,640)
         root.configure(bg="#eff5f5")
         style=ttk.Style(root)
@@ -83,7 +83,7 @@ class Desktop:
         style.configure("TButton",padding=7)
         head=ttk.Frame(root,padding=(18,14));head.pack(fill="x")
         ttk.Label(head,text="FieldCheck Review",style="Title.TLabel").pack(anchor="w")
-        ttk.Label(head,text="Offline relationship and explicit value-rule review • private 0.4 development candidate",style="Subtitle.TLabel").pack(anchor="w")
+        ttk.Label(head,text="Offline relationship and explicit value-rule review • local desktop",style="Subtitle.TLabel").pack(anchor="w")
         ttk.Label(head,text="Trusted authorized files only. No network, account or server. Coverage always UNKNOWN; no automatic correction.",wraplength=1060).pack(anchor="w",pady=(4,0))
         self.status=tk.StringVar(value="Choose a local source export.")
         self.notebook=ttk.Notebook(root);self.notebook.pack(expand=True,fill="both",padx=18,pady=(0,8))
