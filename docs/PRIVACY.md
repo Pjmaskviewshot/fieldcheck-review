@@ -1,7 +1,7 @@
-# Data handling and limits
+# FieldCheck Review data handling and limits
 
 - Source and mapping are read-only. No remote calls, telemetry, accounts or
-  credentials are part of the supported CLI. The module reads the supplied
+  credentials are part of the supported local desktop and command-line workflows. The module reads the supplied
   local file, holds bounded working data in process memory, and saves only
   the report selected by the operator. Dependencies and operating-system
   facilities are outside the tool's guarantees.
@@ -36,3 +36,5 @@
 - Never assume a parent with no child is an error, treat a linked row as a
   unique person, or infer full coverage from a clean review. Resolve the
   position in the original with its authorized data steward.
+
+- Roster review uses explicitly chosen local CSV inputs and disposition vocabulary. Generic JSON suppresses detailed counts and positions; private detail can include counts and logical record positions. No roster means unknown supplied-roster receipt; overall study coverage always remains unknown. Neither mode authenticates interviews, proves consent, or guarantees anonymity.

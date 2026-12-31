@@ -1,9 +1,9 @@
-# FieldCheck Review | 0.4.2
+# FieldCheck Review
 **An offline, no-code-first data-quality review workflow for field research.**
 
-FieldCheck helps a researcher or authorized data steward review a trusted export before analysis: inspect table headers, explicitly map repeat relationships, check locally configured value rules, prioritize findings, and review aggregate rechecks without disclosing record identifiers. It is a local desktop and command-line utility, not an AI service, survey collection platform, or certification of actual fieldwork. No network or account is needed for review.
+FieldCheck helps a researcher or authorized data steward review a trusted export before analysis: inspect table headers, explicitly map repeat relationships, check locally configured value rules, prioritize findings, reconcile submitted records against an optional sample roster, and review aggregate rechecks without disclosing record identifiers. It is a local desktop and command-line utility, not an AI service, survey collection platform, or certification of actual fieldwork. No network or account is needed for review.
 
-MIT | Experimental release | Fictional examples only. No Kobo or ODK endorsement, verified adoption or productivity claim.
+MIT | Current version: see [project metadata](pyproject.toml) | Active development | Examples use fictional data. No Kobo or ODK endorsement, verified adoption or productivity claim.
 
 ## Start the desktop review
 Python 3.10+ with Tkinter/Tk and a desktop display is required. ZIP review has no third-party Python dependency. XLSX requires the separately installed openpyxl 3.1.5. From the extracted source folder:
@@ -67,11 +67,14 @@ The package exposes fieldcheck-review, fieldcheck-schema, fieldcheck-roster and 
 Kobo-style _index/_parent_index and ODK-shaped KEY/PARENT_KEY are hints only. Direct link means exactly one immediate mapped parent; root-connected means its chain extends to a unique root. Findings count occurrences, not unique people. A parent with no repeat rows can be legitimate; optional declared count is only a supplied value. Rules explicitly distinguish pass, fail, unknown and not applicable; conditions do not implement XLSForm relevance or cross-field survey logic. Workbook header row 1 and CSV logical record 1 are headers; use local mapping for positions. Confirm scope and source corrections with an authorized steward. No automated deletions or edits.
 
 ## Verified evidence and limitations
+For the current release, the local suite collected 127 tests: 126 passed and one native Windows/macOS test was skipped on Linux. The actual native Windows roster workflow passed using fictional input files. The latest hosted matrix is visible in [GitHub Actions](https://github.com/Pjmaskviewshot/fieldcheck-review/actions); a queued or in-progress check is not evidence of a pass. [Release qualification](docs/RELEASE-GATES.md) records scope and outstanding work.
+
+For the current release, the integrated pre-release snapshot (version label 0.4.1 before final version bump) passed the actual Windows Python 3.14.4/Tk native roster smoke: local fixture selection, review, both save modes and no-roster unknown; the desktop window opened and closed. Dialog answers were injected in the smoke harness. The release has 127 collected local tests (126 pass, one platform-specific skip); this is not unaided usability or native macOS evidence for the new feature. [Practical benchmark](docs/FIELD-QUALITY-BENCHMARK.md).
+
+### Earlier release evidence
 For 0.4.0, 118 automated tests passed on cloud Linux/Python 3.12: 70 previous-release checks, 11 rule checks, 12 schema checks, 13 GUI/controller checks, 12 standalone roster checks. Previous 0.3.2 functionality remains intact. Exact pre-release GUI/controller source also completed six scripted native Windows workflow checks on Python 3.14.4/Tk8.6.15, with an actual mapped Tk window and 142 widgets: header inspection, explicit mapping/rules, review/filtering, save/no-overwrite/privacy and same-count recheck. Synthetic file/confirmation dialog responses were injected; this is not independent usability, screenshot or accessibility testing. The maintainer personally reported three successful reports on Windows Python 3.14.4 using the earlier 0.3.1 prototype and gave presentation feedback. Neither establishes customer adoption. The initial roster CLI was Linux-tested at that release.
 
 For 0.4.1, the corrected portability suite recorded 119 passing tests and one native Windows/macOS smoke test skipped on Linux. Windows test reads now use explicit UTF-8; platform line endings are accounted for; a deterministic failure test and a native desktop smoke test replace the incorrect assumption that macOS is headless. Hosted matrix results for this revision must be checked separately.
-
-For 0.4.2, the integrated development snapshot (version label 0.4.1 before final version bump) passed the actual Windows Python 3.14.4/Tk native roster smoke: local fixture selection, review, both save modes and no-roster unknown; the desktop window opened and closed. Dialog answers were injected in the smoke harness. The release has 127 collected local tests (126 pass, one platform-specific skip); this is not unaided usability or native macOS evidence for the new feature. [Practical benchmark](docs/FIELD-QUALITY-BENCHMARK.md).
 
 Two fictional nested ZIPs generated with pinned actual ODK Central v2026.2.0 exporter components were independently verified. Not a deployed Central server/API or native Kobo workbook qualification. The bundled workbook is a structural fictional example. CI is configured for Python 3.10–3.14 on standard hosted Linux/Windows/macOS runners and skips private repositories; only observed runs support platform claims.
 
@@ -85,4 +88,4 @@ With optional workbook dependency available, run:
     python -m unittest discover -s tests -v
     python operator_exercise.py
 
-See [CONTRIBUTING](CONTRIBUTING.md). MIT copyright 2026 Kerry Kathonde; [LICENSE](LICENSE). No guaranteed support SLA.
+See [CONTRIBUTING](CONTRIBUTING.md). FieldCheck Review is licensed under MIT; copyright 2026 Kerry Kathonde. See [LICENSE](LICENSE) and [security policy](SECURITY.md). No guaranteed support SLA.
