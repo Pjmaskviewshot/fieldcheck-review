@@ -1,4 +1,9 @@
 # Changelog
+## 0.4.2
+- Add optional no-code CSV roster review tab using the existing validated local reconciliation engine.
+- Explicit column mapping and dispositions; unknown overall study coverage; scoped receipt, duplicate, missing and unexpected-record review.
+- Private detailed JSON and restricted generic summary, no overwrites and stale input refusal.
+- Add field-quality benchmark and actual native Windows roster smoke evidence; preserve 0.4.1 portability fixes.
 ## 0.4.1
 - Fix UTF-8 fixture/report test reads and Windows CRLF stdout assertion.
 - Keep genuine Linux missing-display test, add deterministic initialization-failure regression and native Windows/macOS window smoke.

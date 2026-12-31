@@ -1,4 +1,4 @@
-# FieldCheck Review | 0.4.1
+# FieldCheck Review | 0.4.2
 **An offline, no-code-first data-quality review workflow for field research.**
 
 FieldCheck helps a researcher or authorized data steward review a trusted export before analysis: inspect table headers, explicitly map repeat relationships, check locally configured value rules, prioritize findings, and review aggregate rechecks without disclosing record identifiers. It is a local desktop and command-line utility, not an AI service, survey collection platform, or certification of actual fieldwork. No network or account is needed for review.
@@ -46,8 +46,10 @@ Relationship-only aggregate recheck:
 
 Default legacy Markdown remains available without --workflow. Private --detail-json adds source fingerprint and positions; do not publish it. Check the [rule guide](docs/VALUE-RULES.md), [schema guide](docs/SCHEMA-ASSISTANT.md), [desktop workflow](docs/DESKTOP-GUI-CANDIDATE.md) and [privacy limits](docs/PRIVACY.md).
 
-## Optional standalone sample-roster reconciliation
-A separate experimental CSV command reconciles supplied submission dispositions against an explicitly chosen local sample roster, or reports unknown coverage without one. It is not wired into the desktop GUI and does not interpret native Kobo/ODK roster or survey semantics.
+## Optional sample-roster reconciliation (desktop and command line)
+Open the **Optional roster** tab. Choose a local flat submissions CSV and optionally a separately supplied expected-sample CSV. Select the exact identifier and disposition columns; confirm that the disposition vocabulary matches your data. Run the review, inspect flagged logical CSV positions, and save a new private detailed JSON or the restricted generic summary. With no roster the supplied-roster receipt remains unknown. Overall study coverage is always unknown. The workflow does not infer native Kobo/ODK roster semantics or certify interviews.
+
+Try the two fictional CSV files in `roster-evidence/` to learn the workflow without private survey data. The equivalent command is:
 
     python -m fieldcheck_review.roster_cli roster-evidence/fictional-submissions.csv --id-column sample_id --disposition-column status --roster roster-evidence/fictional-roster.csv --roster-id-column expected_id --output roster-review.json
 
@@ -65,9 +67,11 @@ The package exposes fieldcheck-review, fieldcheck-schema, fieldcheck-roster and 
 Kobo-style _index/_parent_index and ODK-shaped KEY/PARENT_KEY are hints only. Direct link means exactly one immediate mapped parent; root-connected means its chain extends to a unique root. Findings count occurrences, not unique people. A parent with no repeat rows can be legitimate; optional declared count is only a supplied value. Rules explicitly distinguish pass, fail, unknown and not applicable; conditions do not implement XLSForm relevance or cross-field survey logic. Workbook header row 1 and CSV logical record 1 are headers; use local mapping for positions. Confirm scope and source corrections with an authorized steward. No automated deletions or edits.
 
 ## Verified evidence and limitations
-For 0.4.0, 118 automated tests passed on cloud Linux/Python 3.12: 70 previous-release checks, 11 rule checks, 12 schema checks, 13 GUI/controller checks, 12 standalone roster checks. Previous 0.3.2 functionality remains intact. Exact pre-release GUI/controller source also completed six scripted native Windows workflow checks on Python 3.14.4/Tk8.6.15, with an actual mapped Tk window and 142 widgets: header inspection, explicit mapping/rules, review/filtering, save/no-overwrite/privacy and same-count recheck. Synthetic file/confirmation dialog responses were injected; this is not independent usability, screenshot or accessibility testing. The maintainer personally reported three successful reports on Windows Python 3.14.4 using the earlier 0.3.1 prototype and gave presentation feedback. Neither establishes customer adoption. The optional roster CLI is only Linux-tested; further native validation pending.
+For 0.4.0, 118 automated tests passed on cloud Linux/Python 3.12: 70 previous-release checks, 11 rule checks, 12 schema checks, 13 GUI/controller checks, 12 standalone roster checks. Previous 0.3.2 functionality remains intact. Exact pre-release GUI/controller source also completed six scripted native Windows workflow checks on Python 3.14.4/Tk8.6.15, with an actual mapped Tk window and 142 widgets: header inspection, explicit mapping/rules, review/filtering, save/no-overwrite/privacy and same-count recheck. Synthetic file/confirmation dialog responses were injected; this is not independent usability, screenshot or accessibility testing. The maintainer personally reported three successful reports on Windows Python 3.14.4 using the earlier 0.3.1 prototype and gave presentation feedback. Neither establishes customer adoption. The initial roster CLI was Linux-tested at that release.
 
 For 0.4.1, the corrected portability suite recorded 119 passing tests and one native Windows/macOS smoke test skipped on Linux. Windows test reads now use explicit UTF-8; platform line endings are accounted for; a deterministic failure test and a native desktop smoke test replace the incorrect assumption that macOS is headless. Hosted matrix results for this revision must be checked separately.
+
+For 0.4.2, the integrated development snapshot (version label 0.4.1 before final version bump) passed the actual Windows Python 3.14.4/Tk native roster smoke: local fixture selection, review, both save modes and no-roster unknown; the desktop window opened and closed. Dialog answers were injected in the smoke harness. The release has 127 collected local tests (126 pass, one platform-specific skip); this is not unaided usability or native macOS evidence for the new feature. [Practical benchmark](docs/FIELD-QUALITY-BENCHMARK.md).
 
 Two fictional nested ZIPs generated with pinned actual ODK Central v2026.2.0 exporter components were independently verified. Not a deployed Central server/API or native Kobo workbook qualification. The bundled workbook is a structural fictional example. CI is configured for Python 3.10–3.14 on standard hosted Linux/Windows/macOS runners and skips private repositories; only observed runs support platform claims.
 

@@ -15,6 +15,7 @@ from .gui_controller import (
     inspect_local_schema, schema_available
 )
 from .__main__ import write_new
+from .roster_gui import RosterPanel, MESSAGES
 
 ERRORS={
  "invalid_mapping":"Check that each table, key and immediate-parent field is explicitly valid.",
@@ -39,6 +40,8 @@ ERRORS={
  "source_too_large":"The input exceeds the supported bounded source size.",
  "input_or_output_failed":"The operation could not be completed. No source modification was attempted."
 }
+
+ERRORS.update(MESSAGES)
 
 def main():
     try:
@@ -84,12 +87,13 @@ class Desktop:
         head=ttk.Frame(root,padding=(18,14));head.pack(fill="x")
         ttk.Label(head,text="FieldCheck Review",style="Title.TLabel").pack(anchor="w")
         ttk.Label(head,text="Offline relationship and explicit value-rule review • local desktop",style="Subtitle.TLabel").pack(anchor="w")
-        ttk.Label(head,text="Trusted authorized files only. No network, account or server. Coverage always UNKNOWN; no automatic correction.",wraplength=1060).pack(anchor="w",pady=(4,0))
+        ttk.Label(head,text="Trusted authorized files only. No network, account or server. Overall study coverage always UNKNOWN; optional roster receipt is scoped. No automatic correction.",wraplength=1060).pack(anchor="w",pady=(4,0))
         self.status=tk.StringVar(value="Choose a local source export.")
         self.notebook=ttk.Notebook(root);self.notebook.pack(expand=True,fill="both",padx=18,pady=(0,8))
-        self.pages=[ttk.Frame(self.notebook,padding=12) for _ in range(4)]
-        for tab,label in zip(self.pages,("1  Source","2  Mapping","3  Explicit rules","4  Review")):self.notebook.add(tab,text=label)
+        self.pages=[ttk.Frame(self.notebook,padding=12) for _ in range(5)]
+        for tab,label in zip(self.pages,("1  Source","2  Mapping","3  Explicit rules","4  Review","Optional roster")):self.notebook.add(tab,text=label)
         self._source_tab();self._mapping_tab();self._rules_tab();self._review_tab()
+        self.roster_panel=RosterPanel(self,self.pages[4])
         ttk.Label(root,textvariable=self.status,wraplength=1090,anchor="w").pack(fill="x",padx=18,pady=(0,10))
         self.root.protocol("WM_DELETE_WINDOW",self._close)
     def _status(self,s):self.status.set(s)

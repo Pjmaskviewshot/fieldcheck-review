@@ -201,7 +201,7 @@ root = tk.Tk()
 try:
     app = Desktop(root, tk, ttk, filedialog, messagebox)
     root.update_idletasks()
-    assert len(app.notebook.tabs()) == 4
+    assert len(app.notebook.tabs()) == 5
     assert app.session.result is None
 finally:
     root.destroy()

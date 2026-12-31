@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fieldcheck-review"
-version = "0.4.1"
+version = "0.4.2"
 description = "Offline repeat-relationship review for explicitly mapped field-research exports"
 readme = "README.md"
 license = "MIT"

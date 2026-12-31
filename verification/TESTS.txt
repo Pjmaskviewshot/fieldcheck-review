@@ -57,6 +57,13 @@ test_mismatched_width_rows_retained_and_quoted_multiline_logical_index (test_ros
 test_private_detail_matches_independent_benchmark (test_roster_cli.RosterCliTests.test_private_detail_matches_independent_benchmark) ... ok
 test_read_and_record_bounds_and_atomic_link_failure (test_roster_cli.RosterCliTests.test_read_and_record_bounds_and_atomic_link_failure) ... ok
 test_unknown_roster_detail_null_coverage (test_roster_cli.RosterCliTests.test_unknown_roster_detail_null_coverage) ... ok
+test_changed_and_same_file_fail (test_roster_gui.RosterGUI.test_changed_and_same_file_fail) ... ok
+test_expected_and_unknown (test_roster_gui.RosterGUI.test_expected_and_unknown) ... ok
+test_invalid_header_and_roster (test_roster_gui.RosterGUI.test_invalid_header_and_roster) ... ok
+test_panel_no_code_flow_and_invalidation (test_roster_gui.RosterGUI.test_panel_no_code_flow_and_invalidation) ... ok
+test_private_and_generic_no_raw (test_roster_gui.RosterGUI.test_private_and_generic_no_raw) ... ok
+test_selection_no_guess (test_roster_gui.RosterGUI.test_selection_no_guess) ... ok
+test_stale_callback_not_restored (test_roster_gui.RosterGUI.test_stale_callback_not_restored) ... ok
 test_cli_private_output_no_overwrite (test_schema.SchemaTests.test_cli_private_output_no_overwrite) ... ok
 test_duplicate_blank_control_header_refused (test_schema.SchemaTests.test_duplicate_blank_control_header_refused) ... ok
 test_header_character_budget (test_schema.SchemaTests.test_header_character_budget) ... ok
@@ -120,6 +127,6 @@ test_parity (test_zip.Tests.test_parity) ... ok
 test_upstream_shaped_50 (test_zip.Tests.test_upstream_shaped_50) ... ok
 
 ----------------------------------------------------------------------
-Ran 120 tests in 5.410s
+Ran 127 tests in 4.936s
 
 OK (skipped=1)
