@@ -7,7 +7,6 @@ permissions:
   contents: read
 jobs:
   test:
-    # Prevent hosted runner use while repository is privately staged.
     if: ${{ github.event.repository.private == false }}
     strategy:
       fail-fast: false

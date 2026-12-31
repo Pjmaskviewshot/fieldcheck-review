@@ -1,7 +1,9 @@
 # Changelog
+## 0.4.0
+- Native local Tk desktop workflow: explicit source, mapping and rule confirmation, actual triage, local filtered results and private report save.
+- Private header discovery with key/link hints, no automatic parent inference.
+- Declarative required/allowed/range/uniqueness and conditional value rules; distinct unknown and not applicable outcomes.
+- Optional standalone CSV sample-roster reconciliation (CLI only, experimental).
+- Retain legacy default review, aggregate relationship recheck, source privacy and MIT license. 118 local tests; actual scripted native Windows GUI evidence on exact pre-release source.
 ## 0.3.2
-- MIT experimental release packaging.
-- Optional offline professional executive summary and prioritized relationship review workflow.
-- Aggregate recheck via same mapping, with scope-change/identical-input warnings and no automatic individual resolution.
-- Preserve legacy Markdown and detailed JSON, all 59 prior named tests; 11 focused new workflow tests.
-- Document actual exporter-component qualification, scope limitations and market validation plan.
+- Professional review and aggregate relationship recheck; 70 tests, MIT release.

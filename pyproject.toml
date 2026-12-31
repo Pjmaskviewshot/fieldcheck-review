@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fieldcheck-review"
-version = "0.3.2"
+version = "0.4.0"
 description = "Offline repeat-relationship review for explicitly mapped field-research exports"
 readme = "README.md"
 license = "MIT"
@@ -23,6 +23,11 @@ workbook = ["openpyxl==3.1.5"]
 
 [project.scripts]
 fieldcheck-review = "fieldcheck_review.__main__:main"
+fieldcheck-schema = "fieldcheck_review.schema:main"
+fieldcheck-roster = "fieldcheck_review.roster_cli:main"
+
+[project.gui-scripts]
+fieldcheck-desktop = "fieldcheck_review.gui:main"
 
 [tool.setuptools.packages.find]
 include = ["fieldcheck_review*"]

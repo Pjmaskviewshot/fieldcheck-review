@@ -10,6 +10,7 @@ import warnings
 from pathlib import Path
 from typing import Any
 from ._xlsx_limits import verify_container, WorkbookContainerError
+from . import value_rules
 
 MAX_BYTES = 32 * 1024 * 1024
 MAX_ROWS = 100_001  # header included
@@ -83,7 +84,7 @@ def _expected(cell):
     return None
 
 
-def receipt(input_path: Path, mapping: dict) -> dict:
+def receipt(input_path: Path, mapping: dict, rules=None) -> dict:
     """Explicit same-file nested mapping. No raw values or sheet names in result."""
     try:
         from openpyxl import load_workbook
@@ -92,6 +93,8 @@ def receipt(input_path: Path, mapping: dict) -> dict:
     if Path(input_path).suffix.casefold() != '.xlsx':
         _fail('workbook_unsupported_package')
     specs = _mapping(mapping)
+    try: engine = value_rules.RuleEngine(rules,len(specs)) if rules is not None else None
+    except value_rules.RuleError as e: _fail(str(e))
     if Path(input_path).stat().st_size > MAX_BYTES:
         _fail('workbook_too_large')
     with Path(input_path).open('rb') as fh:
@@ -137,7 +140,7 @@ def receipt(input_path: Path, mapping: dict) -> dict:
                     if len(vals) > MAX_COLS:
                         _fail('table_too_large')
                     cols = {}
-                    for name in needed[idx] | count_fields[idx]:
+                    for name in needed[idx] | count_fields[idx] | (engine.fields(idx) if engine else set()):
                         positions = [i for i,v in enumerate(vals[:MAX_COLS]) if v == name]
                         if len(positions) != 1:
                             _fail('mapped_column_missing_or_duplicate')
@@ -155,13 +158,18 @@ def receipt(input_path: Path, mapping: dict) -> dict:
                         expected={name:_expected(cell_at(cols[name])) for name in count_fields[idx]}
                         total_records += 1
                         if total_records > MAX_TOTAL_RECORDS: _fail('aggregate_table_limit')
+                        if engine: engine.feed(idx,rownum,lambda name:value_rules.cell_value(cell_at(cols[name])))
                         records.append({'row':rownum,'key':keys[spec['key']],
                                         'link':keys[spec['link']] if idx else None,'expected':expected})
                     data.append(records)
                 extra = len(wb.sheetnames)-len(specs)
             finally:
                 wb.close()
-        return _analyze(data,specs,hashlib.sha256(raw).hexdigest(),extra)
+        output=_analyze(data,specs,hashlib.sha256(raw).hexdigest(),extra)
+        if engine: output["value_rules"]=engine.finish()
+        return output
+    except value_rules.RuleError as e:
+        _fail(str(e))
     except InputError:
         raise
     except Exception:

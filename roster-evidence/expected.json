@@ -1,0 +1,43 @@
+{
+  "known_roster": {
+    "submitted_rows":10,
+    "completed_submission_rows":9,
+    "distinct_received_sample_ids":7,
+    "roster_size":8,
+    "received_sample_coverage":"7/8",
+    "distinct_sample_ids_with_complete_status":6,
+    "unambiguous_sample_ids_with_complete_status":5,
+    "coverage_not_received":["S008"],
+    "received_noncomplete_only":["S005"],
+    "duplicate_id_groups":{"S004":["R04","R05"]},
+    "out_of_sample_rows":["R08"],
+    "unknown_id_rows":["R09"],
+    "completed_without_any_review_flags":["R01","R02"],
+    "legitimate_skips":[["R02","youngest_age_months"],["R02","water_litres"],["R05","youngest_age_months"],["R05","water_litres"]],
+    "row_flags":{
+      "R03":["CHILD_COUNT_EXCEEDS_HH","CHILD_AGE_OUTSIDE_RANGE","WATER_LITRES_REQUIRED","SHORT_DURATION_REVIEW"],
+      "R04":["DUPLICATE_SAMPLE_ID","CHILD_AGE_UNEXPECTED","WATER_LITRES_UNEXPECTED"],
+      "R05":["DUPLICATE_SAMPLE_ID"],
+      "R07":["DURATION_UNKNOWN"],
+      "R08":["OUT_OF_SAMPLE"],
+      "R09":["ID_UNKNOWN"],
+      "R10":["CHILD_COUNT_REQUIRED","CHILD_AGE_APPLICABILITY_UNKNOWN","WATER_GATE_REQUIRED","WATER_LITRES_APPLICABILITY_UNKNOWN","DURATION_INVALID"]
+    },
+    "public_report":{"coverage_status":"suppressed_small_sample","aggregate_counts":null}
+  },
+  "unknown_roster": {
+    "submitted_rows":10,
+    "completed_submission_rows":9,
+    "roster_size":null,
+    "distinct_received_sample_ids":null,
+    "received_sample_coverage":null,
+    "distinct_sample_ids_with_complete_status":null,
+    "unambiguous_sample_ids_with_complete_status":null,
+    "coverage_not_received":null,
+    "received_noncomplete_only":null,
+    "duplicate_id_groups":{"S004":["R04","R05"]},
+    "out_of_sample_rows":null,
+    "unknown_id_rows":["R09"],
+    "public_report":{"coverage_status":"unknown_missing_roster","aggregate_counts":null}
+  }
+}

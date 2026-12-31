@@ -1,0 +1,20 @@
+{
+  "fictional_only": true,
+  "form_version": "fixture-v1",
+  "roster_predeclared": true,
+  "coverage_cutoff_utc": "2026-12-31T16:00:00Z",
+  "sample_roster": ["S001","S002","S003","S004","S005","S006","S007","S008"],
+  "submissions": [
+    {"row":"R01","sample_id":"S001","status":"complete","hh_size":4,"children_u5":1,"youngest_age_months":30,"water_available":"yes","water_litres":20,"duration_seconds":600},
+    {"row":"R02","sample_id":"S002","status":"complete","hh_size":3,"children_u5":0,"youngest_age_months":null,"water_available":"no","water_litres":null,"duration_seconds":500},
+    {"row":"R03","sample_id":"S003","status":"complete","hh_size":2,"children_u5":3,"youngest_age_months":61,"water_available":"yes","water_litres":null,"duration_seconds":120},
+    {"row":"R04","sample_id":"S004","status":"complete","hh_size":5,"children_u5":0,"youngest_age_months":18,"water_available":"no","water_litres":15,"duration_seconds":600},
+    {"row":"R05","sample_id":"S004","status":"complete","hh_size":5,"children_u5":0,"youngest_age_months":null,"water_available":"no","water_litres":null,"duration_seconds":610},
+    {"row":"R06","sample_id":"S005","status":"noncontact","hh_size":null,"children_u5":null,"youngest_age_months":null,"water_available":null,"water_litres":null,"duration_seconds":70},
+    {"row":"R07","sample_id":"S006","status":"complete","hh_size":3,"children_u5":1,"youngest_age_months":24,"water_available":"yes","water_litres":10,"duration_seconds":null},
+    {"row":"R08","sample_id":"S099","status":"complete","hh_size":4,"children_u5":1,"youngest_age_months":24,"water_available":"yes","water_litres":10,"duration_seconds":590},
+    {"row":"R09","sample_id":null,"status":"complete","hh_size":4,"children_u5":1,"youngest_age_months":24,"water_available":"yes","water_litres":10,"duration_seconds":590},
+    {"row":"R10","sample_id":"S007","status":"complete","hh_size":4,"children_u5":null,"youngest_age_months":null,"water_available":null,"water_litres":null,"duration_seconds":-5}
+  ],
+  "second_run": {"roster_predeclared":false,"sample_roster":null,"submissions":"same fictional rows"}
+}

@@ -1,56 +1,82 @@
-# FieldCheck Review | 0.3.2
-**Offline repeat-integrity review for field research.**
+# FieldCheck Review | 0.4.0
+**An offline, no-code-first data-quality review workflow for field research.**
 
-FieldCheck helps research assistants and data stewards inspect a supplied, explicitly mapped export before analysis. It distinguishes direct parent links from chains connected to a unique root, flags relationship and declared-count issues, and generates a privacy-minimized review queue. It does not validate survey answers, certify fieldwork completeness, or edit data.
+FieldCheck helps a researcher or authorized data steward review a trusted export before analysis: inspect table headers, explicitly map repeat relationships, check locally configured value rules, prioritize findings, and review aggregate rechecks without disclosing record identifiers. It is a local desktop and command-line utility, not an AI service, survey collection platform, or certification of actual fieldwork. No network or account is needed for review.
 
-This is an early MIT-licensed, AI-assisted project, not production-certified or an official Kobo/ODK product. Only fictional examples are supplied. The current package has 70 automated tests passing in Python 3.12 Linux. The maintainer personally reported three successful review reports using the previous 0.3.1 candidate on Windows Python 3.14.4 and provided feedback on professional presentation; this is not independent customer adoption or proof of 0.3.2 Windows support. Cross-platform CI is provided but its results must be checked.
+MIT | Experimental release | Fictional examples only. No Kobo or ODK endorsement, verified adoption or productivity claim.
 
-## Try the fictional review
-Python 3.10+ is the declared minimum. Extract or clone into a private local folder on a filesystem supporting hard links. Open a terminal in the folder. Use a new output filename.
+## Start the desktop review
+Python 3.10+ with Tkinter/Tk and a desktop display is required. ZIP review has no third-party Python dependency. XLSX requires the separately installed openpyxl 3.1.5. From the extracted source folder:
+
+    python -m fieldcheck_review.gui
+
+Windows: replace python with py -3 if needed. If Tk is unavailable, use the command-line review or your OS-provided Python/Tk distribution; this package does not install a desktop runtime. Choose the supplied fictional ZIP or XLSX to learn the process. Choose a private local folder with hard-link support, not a network share or unsupported removable drive. No automatic file uploads or edits.
+
+1. Choose an authorized file and explicit format. Inspect header names locally.
+2. Confirm the root table, key/link columns and immediate parent for each repeat; supply declared child counts only if collected explicitly.
+3. Choose no rules deliberately, or define private required, allowed, inclusive numeric range or uniqueness checks with optional same-row equality condition.
+4. Confirm mapping and rules, run review, inspect priorities and filtered findings. Unknown coverage and ambiguous applicability are not pass.
+5. Choose a new private output file. The full report carries ordinal positions but not raw record identifiers or values; an aggregate preview omits positions. Counts can still be sensitive. Never share actual reports without authorization.
+
+The optional previous-export comparison is relationship-only: rule audit and prior comparison cannot be combined yet. It compares aggregate results under the same supplied mapping; neither matching counts nor reduced findings proves identical scope or individual corrections.
+
+## Command-line quick start
+From the source folder:
 
     python -m fieldcheck_review examples/fictional-odk-shaped.zip --format odk-zip --mapping examples/odk-zip-mapping.json --workflow --output review.md
 
-On Windows, replace python with py -3 if required. Open review.md in a Markdown viewer or text editor. ZIP mode needs no pip installations, account, server, or internet. The default legacy Markdown remains available by omitting --workflow. A private detailed JSON output, including source fingerprint, is available using --detail-json instead of --workflow.
-
-## Optional workbook review
-Workbook mode requires a separately installed openpyxl 3.1.5. Use a virtual environment and authorized package source:
-
+Optional workbook review (requires authorized installation of listed dependency):
+    
     python -m pip install -r requirements.txt
     python -m fieldcheck_review examples/fictional-nested.xlsx --format workbook --mapping examples/workbook-mapping.json --workflow --output workbook-review.md
 
-To install a reviewed local source package in an environment with an appropriate build backend (setuptools>=77):
+Use the separate schema inspector for **private** table/header discovery:
+
+    python -m fieldcheck_review.schema evidence/all-input.zip --format odk-zip --output headers-private.json
+
+Headers and filenames can be sensitive; schema output is private, not a shareable report. Candidate column-name hints are not automatic mapping, parent inference or evidence of valid keys.
+
+Example explicit rules:
+
+    python -m fieldcheck_review rule-evidence/fictional-audit.zip --format odk-zip --mapping rule-evidence/mapping.json --workflow --rules rule-evidence/rules.json --output value-review.md
+
+Relationship-only aggregate recheck:
+
+    python -m fieldcheck_review evidence/corrected-fictional.zip --format odk-zip --mapping examples/odk-zip-mapping.json --workflow --compare-before examples/fictional-odk-shaped.zip --output recheck.md
+
+Default legacy Markdown remains available without --workflow. Private --detail-json adds source fingerprint and positions; do not publish it. Check the [rule guide](docs/VALUE-RULES.md), [schema guide](docs/SCHEMA-ASSISTANT.md), [desktop workflow](docs/DESKTOP-GUI-CANDIDATE.md) and [privacy limits](docs/PRIVACY.md).
+
+## Optional standalone sample-roster reconciliation
+A separate experimental CSV command reconciles supplied submission dispositions against an explicitly chosen local sample roster, or reports unknown coverage without one. It is not wired into the desktop GUI and does not interpret native Kobo/ODK roster or survey semantics.
+
+    python -m fieldcheck_review.roster_cli roster-evidence/fictional-submissions.csv --id-column sample_id --disposition-column status --roster roster-evidence/fictional-roster.csv --roster-id-column expected_id --output roster-review.json
+
+Default summary deliberately omits detailed counts and identities; private detail requires explicit --detail-json. The denominator and dispositions are explicitly provided, not inferred, and cannot certify participant consent, completion or actual fieldwork. [See roster guide](docs/ROSTER-REVIEW.md).
+
+## Installation and project status
+Run from source without package installation for ZIP/Tk. If using a reviewed local build environment with setuptools>=77, install offline:
 
     python -m pip install --no-index --no-deps --no-build-isolation .
     fieldcheck-review --version
 
-For a normal authorized package-building environment, pip install . or pip install ".[workbook]" installs from the checkout. Package is not claimed published on PyPI. Both console and module commands invoke the same CLI. Example files are in source checkout, not embedded in wheel.
+The package exposes fieldcheck-review, fieldcheck-schema, fieldcheck-roster and fieldcheck-desktop entry points. For authorized connected installation with workbook support, pip install ".[workbook]" from checkout. Python/Tk and dependencies are installed separately; no PyPI publication claim. Sample files remain in source checkout, not application wheel.
 
-## Review and recheck
-Triage separates P1 identifier/direct link concerns from P2 ancestry and declared counts. This is review order, not severity. The report suggests local actions and a human correction/recheck checklist.
+## What the report means
+Kobo-style _index/_parent_index and ODK-shaped KEY/PARENT_KEY are hints only. Direct link means exactly one immediate mapped parent; root-connected means its chain extends to a unique root. Findings count occurrences, not unique people. A parent with no repeat rows can be legitimate; optional declared count is only a supplied value. Rules explicitly distinguish pass, fail, unknown and not applicable; conditions do not implement XLSForm relevance or cross-field survey logic. Workbook header row 1 and CSV logical record 1 are headers; use local mapping for positions. Confirm scope and source corrections with an authorized steward. No automated deletions or edits.
 
-    python -m fieldcheck_review evidence/corrected-fictional.zip --format odk-zip --mapping examples/odk-zip-mapping.json --workflow --compare-before examples/fictional-odk-shaped.zip --output recheck.md
+## Verified evidence and limitations
+118 automated tests pass on cloud Linux/Python 3.12: 70 previous-release checks, 11 rule checks, 12 schema checks, 13 GUI/controller checks, 12 standalone roster checks. Previous 0.3.2 functionality remains intact. Exact pre-release GUI/controller source also completed six scripted native Windows workflow checks on Python 3.14.4/Tk8.6.15, with an actual mapped Tk window and 142 widgets: header inspection, explicit mapping/rules, review/filtering, save/no-overwrite/privacy and same-count recheck. Synthetic file/confirmation dialog responses were injected; this is not independent usability, screenshot or accessibility testing. The maintainer personally reported three successful reports on Windows Python 3.14.4 using the earlier 0.3.1 prototype and gave presentation feedback. Neither establishes customer adoption. The optional roster CLI is only Linux-tested; further native validation pending.
 
-Both exports must use the same explicitly supplied mapping. Different counts trigger a possible scope-change warning; even equal counts do not establish matching records. Individual issues are never marked resolved automatically. Comparison is aggregate-only, not stable-ID linkage.
+Two fictional nested ZIPs generated with pinned actual ODK Central v2026.2.0 exporter components were independently verified. Not a deployed Central server/API or native Kobo workbook qualification. The bundled workbook is a structural fictional example. CI is configured for Python 3.10–3.14 on standard hosted Linux/Windows/macOS runners and skips private repositories; only observed runs support platform claims.
 
-Open [a generated fictional professional report](evidence/preview-professional.md). The standalone visual [HTML preview](evidence/professional-preview.html) renders that report for presentation only; HTML is not a CLI export mode.
+Existing [Kobo repeat worksheets and Power Query guidance](https://support.kobotoolbox.org/merging_dataset_excel_power_query.html) and [ODK Central review](https://docs.getodk.org/central-submissions/) address related workflows. FieldCheck's hypothesis is a reusable explicit mapping, local triage and privacy-conscious recheck without repeated custom joins. No measured superiority, demand or revenue claim. Independent operator trials, native exports, broader CI and accessibility remain meaningful next steps.
 
-## Mapping and interpretation
-Select the true root table first in a JSON mapping; specify exact table/member and key/link names and the immediate parent by an earlier zero-based ordinal. Kobo-style sheets commonly use _index and _parent_index, which can change at each export. ODK-like ZIPs may use KEY and PARENT_KEY. Inspect actual source headers; do not assume the schema. Optional expected_count names a declared count on the parent. Never invent it from observed rows or treat zero repeat rows as inherently erroneous.
+Trusted ordinary authorized inputs only. No hostile-file sandbox, anonymity/completeness guarantees or security certification. Output uses no-overwrite hard-link staging; Windows relies on directory ACL. Crash can leave stage files. Keep configuration, inputs and receipts private. See [security](SECURITY.md), [release gates](docs/RELEASE-GATES.md), and [provenance](THIRD-PARTY-NOTICES.md).
 
-Direct link means exactly one immediate parent matches. Root-connected means that relation extends through the full ancestor chain to a unique root. Findings are occurrences, not unique persons or incidents. Workbook rows and CSV logical records begin at 2 (header is 1). Locate flagged positions with the private mapping, confirm source corrections with an authorized steward, and regenerate rather than editing reports. Coverage remains unknown.
-
-## Privacy, security and limitations
-Trusted authorized exports only. No external network or account required. Markdown omits raw IDs, values, paths and hash but is not anonymous; counts and positions may still be sensitive. Never put actual surveys, credentials or real output into issues. POSIX stage output permissions are restricted; Windows depends on directory ACLs. Hard-link finalization refuses unsafe non-atomic fallback and existing targets; hidden stages may remain after a crash. Do not use arbitrary hostile, encrypted or macro-capable documents. See [privacy](docs/PRIVACY.md) and [security](SECURITY.md). No security certification.
-
-## Evidence and roadmap
-Run from source with optional workbook dependency installed:
+## Reproduce and contribute
+With optional workbook dependency available, run:
 
     python -m unittest discover -s tests -v
     python operator_exercise.py
 
-All 59 previous named regressions remain in the 70-test suite. Two fictional archives produced using actual pinned ODK Central v2026.2.0 CSV/ZIP components passed offline known-answer review; this is not a deployed-server/API qualification. A native Kobo-generated workbook, broader OS/version matrix, independent operator comparisons, and release security reporting still need validation. See [release evidence](docs/RELEASE-GATES.md) and [fixture provenance](THIRD-PARTY-NOTICES.md).
-
-Existing [Kobo worksheet and Power Query workflows](https://support.kobotoolbox.org/merging_dataset_excel_power_query.html) and [ODK Central review](https://docs.getodk.org/central-submissions/) already solve related problems. Our hypothesis is a reusable, narrow local pre-analysis review workflow combining nested ancestry, prioritized human correction actions and aggregate rechecks without rebuilding joins each cycle. We do not claim unique algorithms or demonstrated productivity superiority. See [comparison and validation plan](evidence/MARKET-COMPARISON.md).
-
-## Contribution and license
-MIT, copyright 2026 Kerry Kathonde. See [LICENSE](LICENSE), [contributing](CONTRIBUTING.md), [dependency notices](THIRD-PARTY-NOTICES.md). No promise of dedicated support, revenue, or adoption.
+See [CONTRIBUTING](CONTRIBUTING.md). MIT copyright 2026 Kerry Kathonde; [LICENSE](LICENSE). No guaranteed support SLA.

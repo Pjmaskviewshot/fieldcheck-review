@@ -1,0 +1,14 @@
+{
+  "tables": [
+    {
+      "member": "fictional-site.csv",
+      "key": "KEY"
+    },
+    {
+      "member": "fictional-visit.csv",
+      "key": "KEY",
+      "parent": 0,
+      "link": "PARENT_KEY"
+    }
+  ]
+}

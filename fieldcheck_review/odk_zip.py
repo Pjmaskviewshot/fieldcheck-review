@@ -4,6 +4,7 @@ import argparse, csv, io, json, hashlib, sys, zipfile
 from pathlib import Path
 
 # Share the workbook and ZIP relationship engine inside this standalone package.
+from . import value_rules
 from .workbook import InputError, _fail, _mapping, _analyze, MAX_BYTES, MAX_ROWS, MAX_COLS, SafeParser, MAX_TOTAL_RECORDS, MAX_TOTAL_CELLS
 MAX_MEMBERS = 4096
 MAX_MAPPED_BYTES = 32 * 1024 * 1024
@@ -12,7 +13,7 @@ def _count(value):
     value=value.strip()
     return int(value) if value.isascii() and value.isdecimal() and len(value)<=8 and int(value)<=MAX_ROWS else None
 
-def receipt(path, mapping):
+def receipt(path, mapping, rules=None):
     try:
         # Explicit member mappings only; no name heuristics or extraction.
         if not isinstance(mapping,dict) or set(mapping)!={'tables'} or not isinstance(mapping['tables'],list):
@@ -24,6 +25,7 @@ def receipt(path, mapping):
             spec=dict(obj); spec['sheet']=spec.pop('member')
             specs.append(spec)
         specs=_mapping({'tables':specs})
+        engine=value_rules.RuleEngine(rules,len(specs)) if rules is not None else None
         for spec in specs:
             if not spec['sheet'].lower().endswith('.csv'):
                 _fail('mapped_member_must_be_csv')
@@ -58,7 +60,7 @@ def receipt(path, mapping):
                 total_cells+=len(header)
                 if total_cells>MAX_TOTAL_CELLS: _fail('aggregate_table_limit')
                 cols={}
-                for name in needed[n]|counts[n]:
+                for name in needed[n]|counts[n]|(engine.fields(n) if engine else set()):
                     if header.count(name)!=1: _fail('mapped_column_missing_or_duplicate')
                     cols[name]=header.index(name)
                 rows=[]
@@ -71,6 +73,7 @@ def receipt(path, mapping):
                     key=lambda name: row[cols[name]].strip() or None
                     total_records+=1
                     if total_records>MAX_TOTAL_RECORDS: _fail('aggregate_table_limit')
+                    if engine: engine.feed(n,pos,lambda name:value_rules.text(row[cols[name]]))
                     rows.append({'row':pos,'key':key(s['key']),
                                  'link':key(s['link']) if n else None,
                                  'expected':{k:_count(row[cols[k]]) for k in counts[n]}})
@@ -83,7 +86,9 @@ def receipt(path, mapping):
                 finding['csv_record']=finding.pop('worksheet_row')
             report['position_convention']='CSV logical record number; header record 1; empty records skipped'
             report['limits']='Only declared CSV members of supplied ZIP; ignored members not parsed. Source export scope and repeat coverage unknown. Digest, counts and positions may be sensitive.'
+            if engine: report["value_rules"]=engine.finish()
             return report
+    except value_rules.RuleError as e: _fail(str(e))
     except InputError: raise
     except Exception: _fail('archive_read_failed')
 

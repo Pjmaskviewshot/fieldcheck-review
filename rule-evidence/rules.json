@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "table": 0,
+      "type": "required",
+      "column": "PRIVATE_QUANTITY",
+      "when": {
+        "column": "PRIVATE_STATUS",
+        "equals": "ACTIVE"
+      }
+    },
+    {
+      "table": 0,
+      "type": "allowed",
+      "column": "PRIVATE_CATEGORY",
+      "values": [
+        "BLUE",
+        "YELLOW"
+      ]
+    },
+    {
+      "table": 0,
+      "type": "numeric_range",
+      "column": "PRIVATE_QUANTITY",
+      "min": "0",
+      "max": "100",
+      "when": {
+        "column": "PRIVATE_STATUS",
+        "equals": "ACTIVE"
+      }
+    },
+    {
+      "table": 0,
+      "type": "unique",
+      "column": "PRIVATE_CODE"
+    },
+    {
+      "table": 1,
+      "type": "numeric_range",
+      "column": "PRIVATE_MINUTES",
+      "min": "0",
+      "max": "60"
+    }
+  ]
+}

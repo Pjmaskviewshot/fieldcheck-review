@@ -5,7 +5,7 @@ import os
 import stat
 import tempfile
 from pathlib import Path
-from . import __version__, workbook, odk_zip, report, workflow
+from . import __version__, workbook, odk_zip, report, workflow, value_rules
 
 MAX_MAP = 64 * 1024
 
@@ -42,8 +42,13 @@ def main(argv=None):
                         help="Write machine-readable receipt including source hash instead of Markdown.")
     parser.add_argument("--workflow", action="store_true", help="Write professional triage and recheck workflow Markdown.")
     parser.add_argument("--compare-before", type=Path, help="Analyze a prior export using the same supplied mapping; workflow Markdown only.")
+    parser.add_argument("--rules", type=Path, help="Private version-1 declarative value rule JSON; no expressions.")
     a = parser.parse_args(argv)
     try:
+        if a.rules is not None and a.compare_before is not None:
+            workbook._fail("incompatible_report_options")
+        if a.rules is not None and a.rules.resolve()==a.output.resolve():
+            workbook._fail("output_must_be_new")
         if a.detail_json and (a.workflow or a.compare_before is not None):
             workbook._fail("incompatible_report_options")
         if a.compare_before is not None and not a.workflow:
@@ -70,13 +75,25 @@ def main(argv=None):
             m = json.loads(b, object_pairs_hook=unique_keys)
         except (ValueError, UnicodeError):
             workbook._fail("invalid_mapping")
+        rules=None
+        if a.rules is not None:
+            with a.rules.open("rb") as f: rb=f.read(MAX_MAP+1)
+            if len(rb)>MAX_MAP: workbook._fail("rule_config_too_large")
+            try: rules=json.loads(rb,object_pairs_hook=unique_keys)
+            except (ValueError,UnicodeError): workbook._fail("invalid_rule_config")
+            if rules is None: workbook._fail("invalid_rule_config")
         adapter = workbook if a.format == "workbook" else odk_zip
-        receipt = adapter.receipt(a.source, m)
+        receipt = adapter.receipt(a.source, m, rules)
         # Run render validation in both modes before committing any file.
         formatted = report.render(receipt)
         if a.workflow:
             before = adapter.receipt(a.compare_before, m) if a.compare_before is not None else None
             formatted = workflow.render(receipt, before)
+        if rules is not None:
+            if "value_rules" not in receipt: workbook._fail("invalid_rule_config")
+            label="VALUE RULE REVIEW REQUIRED" if receipt["value_rules"]["finding_occurrences"] else "NO FAILED OR UNKNOWN EXPLICIT RULE OUTCOMES"
+            formatted = "**Explicit value-rule disposition: "+label+". Relationship findings and scope are separate.**\n\n"+formatted
+            formatted += "\n"+value_rules.render(receipt["value_rules"],"Worksheet row" if a.format=="workbook" else "CSV logical record")
         payload = json.dumps(receipt, indent=2) + "\n" if a.detail_json else formatted
         write_new(a.output, payload)
     except workbook.InputError as e:

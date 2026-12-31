@@ -8,6 +8,19 @@ test_format_mismatch (test_cli.TestCLI.test_format_mismatch) ... ok
 test_no_raw_source_or_mapping_in_report (test_cli.TestCLI.test_no_raw_source_or_mapping_in_report) ... ok
 test_workbook_one_command (test_cli.TestCLI.test_workbook_one_command) ... ok
 test_zip_offline_standard_library_only (test_cli.TestCLI.test_zip_offline_standard_library_only) ... ok
+test_confirmation_requires_explicit_mapping_and_rule_choice_no_output (test_gui_controller.ControllerTest.test_confirmation_requires_explicit_mapping_and_rule_choice_no_output) ... ok
+test_confirmed_source_bytes_change_invalidates_result_and_confirmation (test_gui_controller.ControllerTest.test_confirmed_source_bytes_change_invalidates_result_and_confirmation) ... ok
+test_duplicate_json_keys_and_malformed_config_are_rejected (test_gui_controller.ControllerTest.test_duplicate_json_keys_and_malformed_config_are_rejected) ... ok
+test_fresh_nested_fixture_real_engine_results_and_cli_parity (test_gui_controller.ControllerTest.test_fresh_nested_fixture_real_engine_results_and_cli_parity) ... ok
+test_mapping_change_invalidates_configuration_and_rules (test_gui_controller.ControllerTest.test_mapping_change_invalidates_configuration_and_rules) ... ok
+test_missing_or_wrong_mapping_refuses_no_report_and_constant_error (test_gui_controller.ControllerTest.test_missing_or_wrong_mapping_refuses_no_report_and_constant_error) ... ok
+test_native_header_helper_is_literal_private_and_no_inference (test_gui_controller.ControllerTest.test_native_header_helper_is_literal_private_and_no_inference) ... ok
+test_no_code_rule_construction_uses_real_rule_admission (test_gui_controller.ControllerTest.test_no_code_rule_construction_uses_real_rule_admission) ... ok
+test_no_native_display_reports_constant_hold_without_running_engine (test_gui_controller.ControllerTest.test_no_native_display_reports_constant_hold_without_running_engine) ... ok
+test_recheck_actual_engine_three_dispositions (test_gui_controller.ControllerTest.test_recheck_actual_engine_three_dispositions) ... ok
+test_rule_file_incompatible_with_prior_explicit_hold (test_gui_controller.ControllerTest.test_rule_file_incompatible_with_prior_explicit_hold) ... ok
+test_safe_new_output_no_clobber_permissions_and_aggregate_privacy (test_gui_controller.ControllerTest.test_safe_new_output_no_clobber_permissions_and_aggregate_privacy) ... ok
+test_workbook_controller_real_adapter_cli_parity (test_gui_controller.ControllerTest.test_workbook_controller_real_adapter_cli_parity) ... ok
 test_actual_workbook_preflight_and_aggregate_bounds (test_release_safety.ReleaseSafety.test_actual_workbook_preflight_and_aggregate_bounds) ... ok
 test_container_macro_and_xml_policy (test_release_safety.ReleaseSafety.test_container_macro_and_xml_policy) ... ok
 test_container_member_limit_and_aggregate_bytes (test_release_safety.ReleaseSafety.test_container_member_limit_and_aggregate_bytes) ... ok
@@ -30,6 +43,41 @@ test_root_only (test_report.Tests.test_root_only) ... ok
 test_unknown_schema (test_report.Tests.test_unknown_schema) ... ok
 test_xlsx_summary (test_report.Tests.test_xlsx_summary) ... ok
 test_zip_summary (test_report.Tests.test_zip_summary) ... ok
+test_atomic_collision_preserves_bytes_and_cleans_temp (test_roster_cli.RosterCliTests.test_atomic_collision_preserves_bytes_and_cleans_temp) ... ok
+test_default_report_exact_benchmark_both_roster_branches (test_roster_cli.RosterCliTests.test_default_report_exact_benchmark_both_roster_branches) ... ok
+test_duplicate_header_missing_selection_and_oversize_field (test_roster_cli.RosterCliTests.test_duplicate_header_missing_selection_and_oversize_field) ... ok
+test_existing_output_and_source_roster_unchanged (test_roster_cli.RosterCliTests.test_existing_output_and_source_roster_unchanged) ... ok
+test_explicit_disposition_no_unknown_payload_leak (test_roster_cli.RosterCliTests.test_explicit_disposition_no_unknown_payload_leak) ... ok
+test_invalid_utf8_nul_or_unterminated_quoted_field (test_roster_cli.RosterCliTests.test_invalid_utf8_nul_or_unterminated_quoted_field) ... ok
+test_malformed_args_are_sanitized (test_roster_cli.RosterCliTests.test_malformed_args_are_sanitized) ... ok
+test_malformed_duplicate_and_empty_roster (test_roster_cli.RosterCliTests.test_malformed_duplicate_and_empty_roster) ... ok
+test_mismatched_width_rows_retained_and_quoted_multiline_logical_index (test_roster_cli.RosterCliTests.test_mismatched_width_rows_retained_and_quoted_multiline_logical_index) ... ok
+test_private_detail_matches_independent_benchmark (test_roster_cli.RosterCliTests.test_private_detail_matches_independent_benchmark) ... ok
+test_read_and_record_bounds_and_atomic_link_failure (test_roster_cli.RosterCliTests.test_read_and_record_bounds_and_atomic_link_failure) ... ok
+test_unknown_roster_detail_null_coverage (test_roster_cli.RosterCliTests.test_unknown_roster_detail_null_coverage) ... ok
+test_cli_private_output_no_overwrite (test_schema.SchemaTests.test_cli_private_output_no_overwrite) ... ok
+test_duplicate_blank_control_header_refused (test_schema.SchemaTests.test_duplicate_blank_control_header_refused) ... ok
+test_header_character_budget (test_schema.SchemaTests.test_header_character_budget) ... ok
+test_invalid_xlsx_header (test_schema.SchemaTests.test_invalid_xlsx_header) ... ok
+test_malformed_header_no_body_certificate (test_schema.SchemaTests.test_malformed_header_no_body_certificate) ... ok
+test_metadata_declared_budget (test_schema.SchemaTests.test_metadata_declared_budget) ... ok
+test_missing_files_and_wrong_format (test_schema.SchemaTests.test_missing_files_and_wrong_format) ... ok
+test_native_zip_example (test_schema.SchemaTests.test_native_zip_example) ... ok
+test_no_heuristics_or_body_rows (test_schema.SchemaTests.test_no_heuristics_or_body_rows) ... ok
+test_unsafe_member (test_schema.SchemaTests.test_unsafe_member) ... ok
+test_wide_xlsx_header (test_schema.SchemaTests.test_wide_xlsx_header) ... ok
+test_workbook_example (test_schema.SchemaTests.test_workbook_example) ... ok
+test_blank_conditional_unknown_vs_skip (test_value_rules.ValueRulesTests.test_blank_conditional_unknown_vs_skip) ... ok
+test_cli_invalid_json_and_compare_refused (test_value_rules.ValueRulesTests.test_cli_invalid_json_and_compare_refused) ... ok
+test_cli_offline_privacy_and_readonly (test_value_rules.ValueRulesTests.test_cli_offline_privacy_and_readonly) ... ok
+test_evaluation_bound (test_value_rules.ValueRulesTests.test_evaluation_bound) ... ok
+test_findings_storage_limit_still_counts (test_value_rules.ValueRulesTests.test_findings_storage_limit_still_counts) ... ok
+test_invalid_configs (test_value_rules.ValueRulesTests.test_invalid_configs) ... ok
+test_known_independent_counts_positions (test_value_rules.ValueRulesTests.test_known_independent_counts_positions) ... ok
+test_missing_columns (test_value_rules.ValueRulesTests.test_missing_columns) ... ok
+test_range_exact_and_invalid (test_value_rules.ValueRulesTests.test_range_exact_and_invalid) ... ok
+test_uniqueness_all_members_duplicate (test_value_rules.ValueRulesTests.test_uniqueness_all_members_duplicate) ... ok
+test_workbook_formula_and_boolean_unknown (test_value_rules.ValueRulesTests.test_workbook_formula_and_boolean_unknown) ... ok
 test_bad_graph_rejected (test_workbook.NativeTests.test_bad_graph_rejected) ... ok
 test_blank_actual_record (test_workbook.NativeTests.test_blank_actual_record) ... ok
 test_duplicate_header (test_workbook.NativeTests.test_duplicate_header) ... ok
@@ -70,6 +118,6 @@ test_parity (test_zip.Tests.test_parity) ... ok
 test_upstream_shaped_50 (test_zip.Tests.test_upstream_shaped_50) ... ok
 
 ----------------------------------------------------------------------
-Ran 70 tests in 2.482s
+Ran 118 tests in 4.574s
 
 OK
